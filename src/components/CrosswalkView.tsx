@@ -270,8 +270,8 @@ export function CrosswalkView({
                 {stats.provenance_integrity_pct}%
               </p>
               <p className="mt-1 text-xs text-ink-muted">
-                {t('cw.kpiIntegrity')} ({stats.total_manifestations}{' '}
-                {locale === 'id' ? 'rekod' : 'records'})
+                {t('cw.kpiIntegrity')} ({stats.verified_handles_count + stats.collection_guides_count}/{stats.total_manifestations};{' '}
+                {stats.portal_links_count} {locale === 'id' ? 'portal' : 'portals'})
               </p>
             </div>
             <div>
@@ -674,8 +674,26 @@ export function CrosswalkView({
                                   : t('cw.researchOnly')}
                               </span>
                             </td>
-                            <td className="py-2.5 pr-4 text-ink-secondary max-w-[260px] truncate">
-                              {m.origin_griya} — {m.typist_checker}
+                            <td className="py-2.5 pr-4 text-ink-secondary max-w-[260px]">
+                              <div className="truncate">{m.origin_griya} — {m.typist_checker}</div>
+                              <div
+                                className={`mt-0.5 text-[11px] font-medium ${
+                                  m.link_status === 'VERIFIED_HANDLE'
+                                    ? 'text-sage-ink'
+                                    : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                                    ? 'text-lapis-ink'
+                                    : 'text-ink-muted'
+                                }`}
+                                title={m.link_note}
+                              >
+                                {m.link_status === 'VERIFIED_HANDLE'
+                                  ? t('cw.statusHandle')
+                                  : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                                  ? t('cw.statusGuide')
+                                  : m.link_status === 'VERIFIED_PORTAL'
+                                  ? t('cw.statusPortal')
+                                  : t('cw.statusPending')}
+                              </div>
                             </td>
                             <td className="py-2.5 pr-4 text-right font-mono tabular-nums whitespace-nowrap">
                               {Math.round(m.match_confidence * 100)}%
@@ -695,9 +713,14 @@ export function CrosswalkView({
                                   href={m.source_url}
                                   target="_blank"
                                   rel="noopener noreferrer"
+                                  title={m.link_note}
                                   className="inline-flex items-center gap-1 text-lapis-ink hover:underline"
                                 >
-                                  {t('cw.handle')}
+                                  {m.link_status === 'VERIFIED_HANDLE'
+                                    ? t('cw.handle')
+                                    : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                                    ? t('cw.guideLink')
+                                    : t('cw.portalLink')}
                                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 </a>
                               </div>

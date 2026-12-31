@@ -83,10 +83,10 @@ Indexes every passage in both **Diplomatic/Raw Form** (preserving original types
 
 When the app boots, `src/server/store.ts` initializes a local JSON store (`data/lontarlink_store.json`) with:
 
-- **12** canonical manuscript works
-- **24** cross-repository manifestations
-- **18** line-aligned folio leaves
-- **29** structured knowledge assertions (**10** *Usada* remedies, **7** *Babad* genealogies, **12** historical toponyms)
+- **14** canonical manuscript works
+- **27** cross-repository manifestations (**5** verified item handles, **1** live-verified collection guide handle, and **21** verified repository portal links pending item-level confirmation)
+- **20** line-aligned folio leaves and metadata pointers
+- **29** structured knowledge assertions (**10** *Usada* remedies linked to live-verified GBIF species keys, **7** *Babad* genealogies, **12** historical toponyms linked to live-verified OpenStreetMap / GeoNames coordinates)
 
 ---
 
@@ -320,10 +320,10 @@ Mengindeks setiap bagian teks dalam dua bentuk sekaligus: **Bentuk Diplomatik/Me
 
 Saat aplikasi dijalankan, `src/server/store.ts` menginisialisasi basis data JSON lokal (`data/lontarlink_store.json`) dengan:
 
-- **12** karya naskah kanonik
-- **24** manifestasi lintas repositori
-- **18** lembar folio selaras baris
-- **29** asertasi pengetahuan terstruktur (**10** ramuan *Usada*, **7** silsilah *Babad*, **12** toponim historis)
+- **14** karya naskah kanonik
+- **27** manifestasi lintas repositori (**5** handle item terverifikasi, **1** panduan koleksi terverifikasi langsung, dan **21** tautan portal repositori terverifikasi yang menunggu konfirmasi nomor kode item)
+- **20** lembar folio selaras baris dan penunjuk metadata
+- **29** asertasi pengetahuan terstruktur (**10** ramuan *Usada* bertautan takson GBIF terverifikasi, **7** silsilah *Babad*, **12** toponim historis bertautan koordinat OpenStreetMap / GeoNames terverifikasi)
 
 ---
 

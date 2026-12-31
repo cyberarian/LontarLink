@@ -437,7 +437,19 @@ export function UsadaExplorerView({ onOpenWorkbench, onDataChanged }: UsadaExplo
 
                     {selected.botanical_or_geo_id && (
                       <p className="mt-2 font-mono text-xs text-lapis-ink">
-                        {selected.botanical_or_geo_id}
+                        {selected.reference_url ? (
+                          <a
+                            href={selected.reference_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:underline"
+                          >
+                            {selected.botanical_or_geo_id}
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          selected.botanical_or_geo_id
+                        )}
                       </p>
                     )}
                   </div>
@@ -553,7 +565,9 @@ export function UsadaExplorerView({ onOpenWorkbench, onDataChanged }: UsadaExplo
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs text-lapis-ink hover:underline"
                       >
-                        Source Handle
+                        {selected.source_url.startsWith('https://hdl.handle.net/')
+                          ? 'Source Handle'
+                          : 'Repository Portal'}
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     )}
@@ -603,7 +617,19 @@ export function UsadaExplorerView({ onOpenWorkbench, onDataChanged }: UsadaExplo
                       </td>
                       <td className="px-4 py-3 text-ink">{a.object_entity}</td>
                       <td className="px-4 py-3 font-mono text-ink-secondary">
-                        {a.botanical_or_geo_id ?? '—'}
+                        {a.reference_url && a.botanical_or_geo_id ? (
+                          <a
+                            href={a.reference_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-lapis-ink hover:underline"
+                          >
+                            {a.botanical_or_geo_id}
+                          </a>
+                        ) : (
+                          a.botanical_or_geo_id ?? '—'
+                        )}
                       </td>
                       <td className="px-4 py-3 font-mono text-ink-secondary whitespace-nowrap">
                         {a.shelfmark} · {a.folio_label}

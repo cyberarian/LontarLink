@@ -50,6 +50,12 @@ export interface WorkRecord {
   vetted_by: string;
 }
 
+export type LinkVerificationStatus =
+  | 'VERIFIED_HANDLE'
+  | 'VERIFIED_COLLECTION_GUIDE'
+  | 'VERIFIED_PORTAL'
+  | 'PENDING_VERIFICATION';
+
 export interface ManifestationRecord {
   manifestation_id: string;
   work_id: string;
@@ -60,6 +66,9 @@ export interface ManifestationRecord {
   license_status: LicenseStatus;
   source_url: string;
   iiif_manifest_url: string | null;
+  link_status: LinkVerificationStatus;
+  link_note: string;
+  last_checked_at: string;
   match_confidence: number;
   match_method: string;
   origin_griya: string;
@@ -93,6 +102,7 @@ export interface KnowledgeAssertion {
   predicate: string;
   object_entity: string;
   botanical_or_geo_id: string | null;
+  reference_url?: string | null;
   confidence: number;
   verification_status: AssertionVerificationStatus;
   verified_by: string | null;
@@ -143,6 +153,9 @@ export interface OverviewStats {
   total_assertions: number;
   crosswalk_coverage_pct: number;
   provenance_integrity_pct: number;
+  verified_handles_count: number;
+  collection_guides_count: number;
+  portal_links_count: number;
   sample_recall_gain_pct: number;
   verified_assertions_count: number;
   disputed_assertions_count: number;

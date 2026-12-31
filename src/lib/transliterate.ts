@@ -517,5 +517,5 @@ export const SEARCH_EXAMPLES: Array<{ query: string; note: string }> = [
   { query: 'goesti', note: 'Dutch oe/dj spelling → Gusti' },
   { query: 'tjatur', note: 'Dutch tj spelling → catur' },
   { query: 'panji', note: 'Matches pañji & paṅji variants' },
-  { query: 'babad buleleng', note: 'Links Leiden Or. 4278 ↔ HKS 2195' },
+  { query: 'babad buleleng', note: 'Matches Babad Buleleng & Panji Sakti chronicle' },
 ];

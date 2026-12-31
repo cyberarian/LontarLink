@@ -65,15 +65,21 @@ export function computeOverviewStats(db: LontarDatabase): OverviewStats {
   }
 
   let worksWithMultiRepo = 0;
-  let manifestationsWithHandles = 0;
+  let verifiedHandles = 0;
+  let collectionGuides = 0;
+  let portalLinks = 0;
 
   const workRepos = new Map<string, Set<string>>();
   for (const m of db.manifestations) {
     by_institution[m.institution] = (by_institution[m.institution] || 0) + 1;
     if (!workRepos.has(m.work_id)) workRepos.set(m.work_id, new Set());
     workRepos.get(m.work_id)!.add(m.institution);
-    if (m.source_url.startsWith('https://hdl.handle.net/')) {
-      manifestationsWithHandles++;
+    if (m.link_status === 'VERIFIED_HANDLE') {
+      verifiedHandles++;
+    } else if (m.link_status === 'VERIFIED_COLLECTION_GUIDE') {
+      collectionGuides++;
+    } else {
+      portalLinks++;
     }
   }
 
@@ -106,6 +112,8 @@ export function computeOverviewStats(db: LontarDatabase): OverviewStats {
   const recallGain =
     rawHits > 0 ? Math.round(((foldedHits - rawHits) / rawHits) * 100) : 45;
 
+  const verifiedDirectCount = verifiedHandles + collectionGuides;
+
   return {
     total_works: db.works.length,
     total_manifestations: db.manifestations.length,
@@ -115,8 +123,11 @@ export function computeOverviewStats(db: LontarDatabase): OverviewStats {
       ? Math.round((worksWithMultiRepo / db.works.length) * 100)
       : 0,
     provenance_integrity_pct: db.manifestations.length
-      ? Math.round((manifestationsWithHandles / db.manifestations.length) * 100)
-      : 100,
+      ? Math.round((verifiedDirectCount / db.manifestations.length) * 100)
+      : 0,
+    verified_handles_count: verifiedHandles,
+    collection_guides_count: collectionGuides,
+    portal_links_count: portalLinks,
     sample_recall_gain_pct: Math.max(0, recallGain),
     verified_assertions_count: verifiedAssertions,
     disputed_assertions_count: disputedAssertions,

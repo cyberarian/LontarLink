@@ -369,9 +369,11 @@ export function WorkbenchView({
                     href={primaryScanManifest.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    title={primaryScanManifest.link_note}
                     className="font-mono text-lapis-ink hover:underline inline-flex items-center gap-1"
                   >
                     {primaryScanManifest.institution} {primaryScanManifest.shelfmark}
+                    {primaryScanManifest.link_status === 'VERIFIED_PORTAL' ? ' (Portal)' : ''}
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </>
@@ -383,9 +385,11 @@ export function WorkbenchView({
                     href={hksManifest.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    title={hksManifest.link_note}
                     className="font-mono text-ochre hover:underline inline-flex items-center gap-1"
                   >
-                    {hksManifest.shelfmark} (Research Only)
+                    {hksManifest.shelfmark} (
+                    {hksManifest.link_status === 'VERIFIED_HANDLE' ? 'Handle · Research Only' : 'Portal · Research Only'})
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </>
@@ -491,9 +495,12 @@ export function WorkbenchView({
                 href={hksManifest.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={hksManifest.link_note}
                 className="text-xs text-lapis-ink hover:underline inline-flex items-center gap-1"
               >
-                Open {hksManifest.shelfmark} at ANU Handle
+                {hksManifest.link_status === 'VERIFIED_HANDLE'
+                  ? `Open ${hksManifest.shelfmark} at ANU Handle`
+                  : 'Open ANU Open Research Portal'}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
@@ -924,9 +931,20 @@ export function WorkbenchView({
                           </span>
                         </div>
                         {a.botanical_or_geo_id && (
-                          <span className="font-mono text-[11px] text-ink-muted">
-                            {a.botanical_or_geo_id}
-                          </span>
+                          a.reference_url ? (
+                            <a
+                              href={a.reference_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-mono text-[11px] text-lapis-ink hover:underline"
+                            >
+                              {a.botanical_or_geo_id}
+                            </a>
+                          ) : (
+                            <span className="font-mono text-[11px] text-ink-muted">
+                              {a.botanical_or_geo_id}
+                            </span>
+                          )
                         )}
                       </div>
                     ))}

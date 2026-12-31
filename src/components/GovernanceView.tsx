@@ -166,12 +166,14 @@ export function GovernanceView({ stats }: GovernanceViewProps) {
             <div className="border-b border-hairline pb-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm font-medium text-ink">{t('cw.kpiIntegrity')}</span>
-                <span className="font-mono text-xl font-medium text-sage-ink tabular-nums">
+                <span className="font-mono text-xl font-medium text-lapis-ink tabular-nums">
                   {stats.provenance_integrity_pct}%
                 </span>
               </div>
               <p className="mt-1 text-xs text-ink-muted">
-                Target: 100% (hdl.handle.net)
+                {stats.verified_handles_count} {locale === 'id' ? 'handle' : 'handles'} ·{' '}
+                {stats.collection_guides_count} {locale === 'id' ? 'panduan' : 'guide'} ·{' '}
+                {stats.portal_links_count} {locale === 'id' ? 'portal repositori' : 'repository portals'}
               </p>
             </div>
           </div>
@@ -224,6 +226,7 @@ export function GovernanceView({ stats }: GovernanceViewProps) {
                   <th className="px-4 py-3 font-medium">License</th>
                   <th className="px-4 py-3 font-medium">{t('cw.thProvenance')}</th>
                   <th className="px-4 py-3 font-medium">Typist / Checker</th>
+                  <th className="px-4 py-3 font-medium">Link Audit</th>
                   <th className="px-4 py-3 font-medium">{t('cw.culturalSensitivity')}</th>
                   <th className="px-4 py-3 text-right font-medium">{t('cw.handle')}</th>
                 </tr>
@@ -252,6 +255,25 @@ export function GovernanceView({ stats }: GovernanceViewProps) {
                     </td>
                     <td className="px-4 py-3 text-ink-secondary">{m.origin_griya}</td>
                     <td className="px-4 py-3 text-ink-secondary">{m.typist_checker}</td>
+                    <td className="px-4 py-3 whitespace-nowrap" title={m.link_note}>
+                      <span
+                        className={
+                          m.link_status === 'VERIFIED_HANDLE'
+                            ? 'font-medium text-sage-ink'
+                            : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                            ? 'font-medium text-lapis-ink'
+                            : 'text-ink-muted'
+                        }
+                      >
+                        {m.link_status === 'VERIFIED_HANDLE'
+                          ? t('cw.statusHandle')
+                          : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                          ? t('cw.statusGuide')
+                          : m.link_status === 'VERIFIED_PORTAL'
+                          ? t('cw.statusPortal')
+                          : t('cw.statusPending')}
+                      </span>
+                    </td>
                     <td className="px-4 py-3 text-ink-secondary whitespace-nowrap">
                       {m.sensitivity_flag}
                     </td>
@@ -260,9 +282,14 @@ export function GovernanceView({ stats }: GovernanceViewProps) {
                         href={m.source_url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        title={m.link_note}
                         className="inline-flex items-center gap-1 font-mono text-lapis-ink hover:underline"
                       >
-                        Verify
+                        {m.link_status === 'VERIFIED_HANDLE'
+                          ? t('cw.handle')
+                          : m.link_status === 'VERIFIED_COLLECTION_GUIDE'
+                          ? t('cw.guideLink')
+                          : t('cw.portalLink')}
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     </td>

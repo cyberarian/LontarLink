@@ -105,32 +105,32 @@ const ROUTE_ARCS = [
   {
     id: 'arc-gelgel-singaraja',
     label: 'Gelgel → Den Bukit (Panji Sakti)',
-    from: [115.4071, -8.5597] as [number, number],
-    to: [115.0882, -8.112] as [number, number],
+    from: [115.4089, -8.5642] as [number, number],
+    to: [115.1013, -8.1256] as [number, number],
   },
   {
     id: 'arc-gelgel-tanahlot',
     label: 'Gelgel → Tanah Lot (Nirartha)',
-    from: [115.4071, -8.5597] as [number, number],
-    to: [115.0868, -8.6212] as [number, number],
+    from: [115.4089, -8.5642] as [number, number],
+    to: [115.0869, -8.6212] as [number, number],
   },
   {
     id: 'arc-tanahlot-uluwatu',
     label: 'Tanah Lot → Uluwatu',
-    from: [115.0868, -8.6212] as [number, number],
-    to: [115.0849, -8.8291] as [number, number],
+    from: [115.0869, -8.6212] as [number, number],
+    to: [115.0843, -8.8294] as [number, number],
   },
   {
     id: 'arc-karangasem-cakranegara',
     label: 'East Bali → Cakranegara (Lombok Strait)',
-    from: [115.5245, -8.4581] as [number, number],
-    to: [116.1292, -8.5877] as [number, number],
+    from: [115.5283, -8.4475] as [number, number],
+    to: [116.1308, -8.5881] as [number, number],
   },
   {
     id: 'arc-cakranegara-selaparang',
     label: 'Cakranegara → Selaparang',
-    from: [116.1292, -8.5877] as [number, number],
-    to: [116.612, -8.481] as [number, number],
+    from: [116.1308, -8.5881] as [number, number],
+    to: [116.601, -8.5477] as [number, number],
   },
 ];
 
@@ -561,7 +561,19 @@ export function BabadExplorerView({ onOpenWorkbench, onDataChanged }: BabadExplo
                   </p>
                   {selected.botanical_or_geo_id && (
                     <p className="mt-2 font-mono text-xs text-lapis-ink">
-                      {selected.botanical_or_geo_id}
+                      {selected.reference_url ? (
+                        <a
+                          href={selected.reference_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline"
+                        >
+                          {selected.botanical_or_geo_id}
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        selected.botanical_or_geo_id
+                      )}
                     </p>
                   )}
                 </div>
@@ -677,7 +689,9 @@ export function BabadExplorerView({ onOpenWorkbench, onDataChanged }: BabadExplo
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-lapis-ink hover:underline"
                     >
-                      Source Handle
+                      {selected.source_url.startsWith('https://hdl.handle.net/')
+                        ? 'Source Handle'
+                        : 'Repository Portal'}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   )}
@@ -705,7 +719,7 @@ export function BabadExplorerView({ onOpenWorkbench, onDataChanged }: BabadExplo
               <tr>
                 <th className="px-4 py-3 font-medium">Toponym</th>
                 <th className="px-4 py-3 font-medium">Region</th>
-                <th className="px-4 py-3 font-medium">Coordinates / GeoNames</th>
+                <th className="px-4 py-3 font-medium">Coordinates / OSM · GeoNames</th>
                 <th className="px-4 py-3 font-medium">Chronicle &amp; Folio</th>
                 <th className="px-4 py-3 font-medium">Status</th>
               </tr>
@@ -727,7 +741,19 @@ export function BabadExplorerView({ onOpenWorkbench, onDataChanged }: BabadExplo
                   <td className="px-4 py-3 font-medium text-ink">{t.subject_entity}</td>
                   <td className="px-4 py-3 text-ink-secondary">{t.region ?? '—'}</td>
                   <td className="px-4 py-3 font-mono text-ink-secondary">
-                    {t.botanical_or_geo_id ?? '—'}
+                    {t.reference_url && t.botanical_or_geo_id ? (
+                      <a
+                        href={t.reference_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-lapis-ink hover:underline"
+                      >
+                        {t.botanical_or_geo_id}
+                      </a>
+                    ) : (
+                      t.botanical_or_geo_id ?? '—'
+                    )}
                   </td>
                   <td className="px-4 py-3 font-mono text-ink-secondary whitespace-nowrap">
                     {t.shelfmark} · {t.folio_label}
