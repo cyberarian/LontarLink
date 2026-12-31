@@ -195,7 +195,7 @@ const ID: Record<TranslationKey, string> = {
   'nav.toggleThemeLight': 'Beralih ke tema terang',
   'nav.toggleLang': 'Ganti bahasa antara English dan Bahasa Indonesia',
   'footer.tagline':
-    'LontarLink — Metadata non-redistributif dan padanan IIIF untuk naskah lontar Bali dan Jawa Kuna.',
+    'LontarLink — Indeks metadata dan padanan IIIF non-redistributif untuk naskah lontar Bali dan Jawa Kuna.',
   'footer.csv': 'CSV Padanan',
   'footer.jsonld': 'JSON-LD',
   'footer.provenance': 'Asal-Usul & Lisensi',
@@ -270,7 +270,7 @@ const ID: Record<TranslationKey, string> = {
     'Belum ada asertasi untuk lembar ini. Gunakan Ekstrak Triplet di atas untuk mengusulkan kandidat terstruktur.',
   'wb.byoTitle': 'Ruang Kerja BYO-PDF Lokal (Pemrosesan Klien Non-Redistributif)',
   'wb.byoDesc':
-    'Muat PDF ANU Hooykaas–Ketut Sangka yang diunduh langsung dari ANU Open Research. Ekstraksi teks berjalan sepenuhnya di peramban melalui PDF.js—byte berkas tidak pernah meninggalkan perangkat Anda atau dikirim ke server kami.',
+    'Muat PDF ANU Hooykaas–Ketut Sangka yang Anda unduh langsung dari ANU Open Research. Ekstraksi teks berjalan sepenuhnya di peramban melalui PDF.js—tidak ada data berkas yang diunggah ke server.',
   'wb.choosePdf': 'Pilih PDF HKS Lokal',
   'wb.origin': 'Asal:',
   'wb.custodian': 'Penjaga:',
@@ -280,7 +280,7 @@ const ID: Record<TranslationKey, string> = {
   'us.kicker': 'Ekstraksi Pengetahuan Terstruktur · Modul 4',
   'us.title': 'Penjelajah Etnobotani Usada',
   'us.subtitle':
-    'Triplet botani yang dapat diverifikasi, menghubungkan kondisi diagnostik tradisional Bali, tanaman obat (taru) yang ditautkan ke takson GBIF, dan metode penyiapan—setiap asertasi terhubung langsung ke asal-usul folio dan verifikasi manusia.',
+    'Triplet botani terverifikasi yang menghubungkan keluhan diagnostik tradisional Bali, tanaman obat (taru) bertautan takson GBIF, dan cara peracikan—setiap asertasi terikat langsung ke sumber lembar dan verifikasi manusia.',
   'us.disclaimer':
     'Dokumentasi warisan budaya historis semata; bukan saran medis atau klinis.',
   'us.placeholder': 'Saring gejala, tanaman, nama Latin, atau naskah...',
@@ -314,10 +314,10 @@ const ID: Record<TranslationKey, string> = {
   'gv.kicker': 'Tata Kelola Etis, Hukum & Budaya · Rilis Terbuka',
   'gv.title': 'Buku Besar Asal-Usul & Data Padanan Terbuka',
   'gv.subtitle':
-    'LontarLink beroperasi sebagai lapisan metadata dan penyelarasan IIIF non-redistributif yang menghormati lisensi khusus riset ANU untuk PDF HKS serta pembatasan adat Bali atas naskah ritual sakral.',
-  'gv.pillar1Title': 'Perlindungan Hak Cipta & Lisensi',
+    'LontarLink beroperasi sebagai lapisan metadata dan penyelarasan IIIF non-redistributif yang menghormati lisensi khusus riset ANU atas PDF HKS serta ketentuan adat Bali atas naskah ritual sakral.',
+  'gv.pillar1Title': 'Dinding Api Hak Cipta & Lisensi',
   'gv.pillar2Title': 'Protokol Sensitivitas Sakral / Tenget',
-  'gv.pillar3Title': 'Atribusi Rantai Penguasaan',
+  'gv.pillar3Title': 'Atribusi Rantai Kepemilikan',
   'gv.exportsTitle': 'Ekspor & Endpoint Padanan Terbuka',
   'gv.exportsDesc':
     'Unduh konkordansi metadata terbuka dalam format CSV, W3C JSON-LD, atau IIIF Presentation v2 Annotation List. Tidak ada konten PDF terbatas yang disertakan.',
@@ -325,14 +325,14 @@ const ID: Record<TranslationKey, string> = {
   'gv.dlJsonld': 'Unduh JSON-LD',
   'gv.dlIiif': 'Contoh Anotasi IIIF',
   'gv.kpiHeading': 'Indikator Tolok Ukur Platform',
-  'gv.ledgerHeading': 'Buku Besar Rantai Penguasaan',
+  'gv.ledgerHeading': 'Buku Besar Rantai Kepemilikan',
   'gv.allHoldings': 'Semua Koleksi',
 
   // About View
   'ab.kicker': 'Tentang Platform',
   'ab.title': 'Tentang LontarLink',
   'ab.lead':
-    'LontarLink adalah platform humaniora digital yang mengutamakan asal-usul. Platform ini menyatukan koleksi naskah lontar Bali dan Jawa Kuna (Kawi) di Belanda dan Australia melalui padanan metadata dan IIIF non-redistributif, dengan memadukan aliran citra domain publik, pencarian yang toleran terhadap diakritik, serta ekstraksi pengetahuan etnobotani dan sejarah yang terstruktur.',
+    'LontarLink adalah platform humaniora digital berbasis asal-usul yang menyatukan koleksi naskah lontar Bali dan Jawa Kuna (Kawi) di Belanda dan Australia melalui padanan metadata dan IIIF non-redistributif—memadukan pindaian domain publik dengan pencarian toleran diakritik serta ekstraksi pengetahuan etnobotani dan sejarah.',
   'ab.statWorks': 'Karya kanonik',
   'ab.statRecords': 'Rekod terpadankan',
   'ab.statFolios': 'Lembar folio selaras',
@@ -341,9 +341,9 @@ const ID: Record<TranslationKey, string> = {
   'ab.conceivedByLabel': 'Digagas & Dikelola Oleh',
   'ab.whyTitle': 'Mengapa LontarLink Hadir',
   'ab.whyP1':
-    'Aset warisan digital naskah lontar Bali dan Jawa Kuna telah lama terpisah lintas benua dan aksara. Perpustakaan Universitas Leiden, Universitas Sydney, dan Wereldmuseum mengelola pindaian domain publik beresolusi tinggi atas daun lontar beraksara Bali yang dipahat, sementara Australian National University menyimpan ribuan transkripsi Latin dari proyek Hooykaas–Ketut Sangka (HKS) dengan ketentuan akses khusus riset.',
+    'Aset warisan digital naskah lontar Bali dan Jawa Kuna telah lama terpisah lintas benua dan aksara. Perpustakaan Universitas Leiden, Universitas Sydney, dan Wereldmuseum menyimpan pindaian beresolusi tinggi domain publik beraksara Bali, sementara Australian National University menyimpan ribuan transkripsi Latin proyek Hooykaas–Ketut Sangka (HKS) dengan akses khusus riset.',
   'ab.whyP2':
-    'LontarLink menjembatani koleksi tersebut tanpa menghosting ulang berkas terbatas: memetakan padanan nomor kode, menormalkan diakritik mesin tik dari 1970-an hingga 1990-an dan ejaan era Belanda, memungkinkan penyelarasan BYO-PDF di sisi klien berdampingan dengan kanvas lontar yang dapat diperbesar, serta menautkan setiap ramuan Usada dan silsilah Babad ke handle institusional yang dapat diverifikasi dan ditinjau manusia.',
+    'LontarLink menjembatani kedua koleksi tersebut tanpa menghosting ulang berkas terbatas: memetakan konkordansi nomor kode, menormalkan diakritik mesin tik tahun 1970–1990-an dan ejaan lama Belanda, menghadirkan penyelarasan BYO-PDF lokal di peramban berdampingan dengan kanvas lontar zoom tinggi, serta menjaga agar setiap ramuan Usada dan silsilah Babad tertaut pada handle institusional yang dapat diverifikasi.',
   'ab.collectionsTitle': 'Koleksi & Standar Terbuka',
   'ab.reposHeading': 'Repositori Rujukan',
   'ab.techHeading': 'Fondasi Teknis',
