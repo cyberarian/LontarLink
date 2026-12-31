@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-balinese: "Noto Sans Balinese", serif;
+
+  --color-paper: var(--ll-paper);
+  --color-surface: var(--ll-surface);
+  --color-linen: var(--ll-linen);
+  --color-hairline: var(--ll-hairline);
+  --color-hairline-strong: var(--ll-hairline-strong);
+  --color-ink: var(--ll-ink);
+  --color-ink-secondary: var(--ll-ink-secondary);
+  --color-ink-muted: var(--ll-ink-muted);
+  --color-lapis: var(--ll-lapis);
+  --color-lapis-hover: var(--ll-lapis-hover);
+  --color-lapis-ink: var(--ll-lapis-ink);
+  --color-lapis-soft: var(--ll-lapis-soft);
+  --color-sage: var(--ll-sage);
+  --color-sage-ink: var(--ll-sage-ink);
+  --color-sage-soft: var(--ll-sage-soft);
+  --color-ochre: var(--ll-ochre);
+  --color-ochre-soft: var(--ll-ochre-soft);
+  --color-garnet: var(--ll-garnet);
+  --color-garnet-soft: var(--ll-garnet-soft);
+}
+
+:root {
+  color-scheme: light;
+  --ll-paper: #FAF9F6;
+  --ll-surface: #FFFFFF;
+  --ll-linen: #F2EFE9;
+  --ll-hairline: #E3DED4;
+  --ll-hairline-strong: #CFC8BC;
+  --ll-ink: #1A1815;
+  --ll-ink-secondary: #524C44;
+  --ll-ink-muted: #655E54;
+  --ll-lapis: #1E3A5F;
+  --ll-lapis-hover: #152B47;
+  --ll-lapis-ink: #1E3A5F;
+  --ll-lapis-soft: #EDF2F7;
+  --ll-sage: #24543E;
+  --ll-sage-ink: #24543E;
+  --ll-sage-soft: #EDF5F1;
+  --ll-ochre: #7C531E;
+  --ll-ochre-soft: #FBF4E8;
+  --ll-garnet: #7F2626;
+  --ll-garnet-soft: #F9EDED;
+
+  /* SVG Graph & Map adaptive tokens */
+  --svg-guide: #ECE7DE;
+  --svg-node-bg: #FAF9F6;
+  --svg-node-center: #FFFFFF;
+  --svg-node-stroke: #D5CFC3;
+  --svg-node-active-blue: #EDF2F7;
+  --svg-node-active-green: #EDF5F1;
+  --svg-node-active-ochre: #FBF4E8;
+  --svg-text: #1A1815;
+  --svg-muted: #766E63;
+  --map-ocean: #EBF0F4;
+  --map-grid: #D5DFE8;
+  --map-land: #F4F1EA;
+  --map-coast: #A69F92;
+  --map-contour: #D8D2C5;
+  --map-peak-bg: #E9E3D7;
+  --map-strait: #6B8296;
+  --map-arc: #1E3A5F;
+  --map-pin-ring: #FFFFFF;
+}
+
+.dark {
+  color-scheme: dark;
+  --ll-paper: #12110F;
+  --ll-surface: #1B1916;
+  --ll-linen: #25221E;
+  --ll-hairline: #322E28;
+  --ll-hairline-strong: #4A443B;
+  --ll-ink: #F2EEE7;
+  --ll-ink-secondary: #C8C0B4;
+  --ll-ink-muted: #A49B8E;
+  --ll-lapis: #2B5B91;
+  --ll-lapis-hover: #356BA8;
+  --ll-lapis-ink: #8CB7EA;
+  --ll-lapis-soft: #1B2838;
+  --ll-sage: #255E45;
+  --ll-sage-ink: #72CBA1;
+  --ll-sage-soft: #162921;
+  --ll-ochre: #E2B466;
+  --ll-ochre-soft: #2C2314;
+  --ll-garnet: #EE9494;
+  --ll-garnet-soft: #2F1919;
+
+  /* SVG Graph & Map dark tokens */
+  --svg-guide: #322E28;
+  --svg-node-bg: #221F1B;
+  --svg-node-center: #1B1916;
+  --svg-node-stroke: #4A443B;
+  --svg-node-active-blue: #1D2E42;
+  --svg-node-active-green: #1A3327;
+  --svg-node-active-ochre: #362A17;
+  --svg-text: #F2EEE7;
+  --svg-muted: #A49B8E;
+  --map-ocean: #161E26;
+  --map-grid: #222F3B;
+  --map-land: #25221D;
+  --map-coast: #5D564C;
+  --map-contour: #3D3830;
+  --map-peak-bg: #312C25;
+  --map-strait: #7994AD;
+  --map-arc: #8CB7EA;
+  --map-pin-ring: #12110F;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lapis);
+    outline-offset: 2px;
+  }
+
+  dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0.375rem;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    max-height: min(90dvh, 760px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    transition:
+      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(26 24 21 / 0.42);
+    opacity: 0;
+    transition:
+      opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+.font-balinese {
+  font-family: var(--font-balinese);
+  line-height: 2;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glossary-term {
+  border-bottom: 1px dotted var(--color-lapis-ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.glossary-term:hover,
+.glossary-term:focus-visible {
+  background-color: var(--color-lapis-soft);
+  color: var(--color-lapis-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "LontarLink",
+  "description": "Cross-repository alignment, diacritic-tolerant search, Leaf-to-Latin IIIF workbench, and structured knowledge extraction platform for Balinese and Old Javanese palm-leaf manuscripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
