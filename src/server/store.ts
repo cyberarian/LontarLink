@@ -12,7 +12,9 @@ import {
 import { INITIAL_DATABASE } from '../lib/seedData.ts';
 import { normalizeAscii } from '../lib/transliterate.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'lontarlink_data')
+  : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'lontarlink_store.json');
 
 let memoryDb: LontarDatabase | null = null;

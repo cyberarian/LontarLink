@@ -158,6 +158,11 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+#### 5. Deploying to Vercel
+This repository includes `vercel.json` and `api/index.ts`, which expose the shared Express API (`src/server/app.ts`) as a Vercel Node.js serverless function while serving the static Vite build from `dist/`.
+- Set `GEMINI_API_KEY` in your Vercel project's **Environment Variables** if you want `/api/extract` enabled.
+- On Vercel's read-only serverless filesystem, the database seeds from the bundled corpus on cold start and writes runtime edits to ephemeral `/tmp/lontarlink_data` (edits will reset across cold starts). For durable multi-user edits in production, connect an external database.
+
 ---
 
 ### REST API Reference
@@ -196,7 +201,10 @@ To prevent SSRF, server-side metadata proxies only accept HTTPS requests targeti
 ├── index.html
 ├── metadata.json
 ├── package.json
-├── server.ts                       # Express API, proxies, Gemini extraction, exports & Vite middleware
+├── server.ts                       # Local/Node Express entry point (Vite middleware & static dist/)
+├── vercel.json                     # Vercel SPA + /api/* serverless routing configuration
+├── api/
+│   └── index.ts                    # Vercel serverless function exporting the Express API app
 ├── vite.config.ts
 ├── tsconfig.json
 ├── data/
@@ -213,6 +221,7 @@ To prevent SSRF, server-side metadata proxies only accept HTTPS requests targeti
     │   ├── seedData.ts             # Initial curated manuscript works, folios & assertions
     │   └── transliterate.ts        # Diacritic folding, Latin->Aksara Bali & Kawi glossary
     ├── server/
+    │   ├── app.ts                  # Shared Express API routes (used by server.ts & Vercel)
     │   └── store.ts                # JSON store I/O, search engine, KPIs & CSV escaping
     └── components/
         ├── TopBar.tsx              # Header, route tabs, EN/ID switcher & dark theme toggle
@@ -395,6 +404,11 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+#### 5. Deployment ke Vercel
+Repositori ini menyertakan `vercel.json` dan `api/index.ts`, yang menjalankan API Express bersama (`src/server/app.ts`) sebagai Vercel Node.js serverless function sembari menyajikan hasil build statis Vite dari `dist/`.
+- Atur `GEMINI_API_KEY` di **Environment Variables** proyek Vercel Anda bila ingin mengaktifkan `/api/extract`.
+- Pada sistem berkas serverless Vercel yang *read-only*, basis data otomatis terisi dari korpus bawaan saat *cold start* dan menyimpan suntingan ke `/tmp/lontarlink_data` yang bersifat sementara (*ephemeral*). Untuk penyimpanan persisten lintas pengguna di produksi, hubungkan basis data eksternal.
+
 ---
 
 ### Referensi REST API
@@ -433,7 +447,10 @@ Untuk mencegah SSRF, proxy metadata sisi server hanya menerima permintaan HTTPS 
 ├── index.html
 ├── metadata.json
 ├── package.json
-├── server.ts                       # API Express, proxy, ekstraksi Gemini, ekspor & middleware Vite
+├── server.ts                       # Titik masuk Express lokal/Node (middleware Vite & dist/ statis)
+├── vercel.json                     # Konfigurasi routing SPA + serverless /api/* untuk Vercel
+├── api/
+│   └── index.ts                    # Serverless function Vercel yang mengekspor aplikasi Express
 ├── vite.config.ts
 ├── tsconfig.json
 ├── data/
@@ -450,6 +467,7 @@ Untuk mencegah SSRF, proxy metadata sisi server hanya menerima permintaan HTTPS 
     │   ├── seedData.ts             # Data awal karya naskah, folio & asertasi
     │   └── transliterate.ts        # Pelipatan diakritik, Latin->Aksara Bali & glosarium Kawi
     ├── server/
+    │   ├── app.ts                  # Rute API Express bersama (dipakai server.ts & Vercel)
     │   └── store.ts                # Baca/tulis JSON, mesin pencari, KPI & escaping CSV
     └── components/
         ├── TopBar.tsx              # Header, tab navigasi, tombol EN/ID & toggle tema gelap
